@@ -5,11 +5,11 @@ import nibabel as nib
 import pandas as pd
 
 # ── PARAMETERS ────────────────────────────────────────────────────────────────
-att_map_dir = '/mnt/sdc/kholod/T1_NN/results/nt_maps/GWAS7'
-orig_img_dir = '/mnt/sdd/kholod/T1_images/T1_mni'
-aff_path = '/home/kalhasani/fsl/data/standard/MNI152_T1_1mm_brain.nii.gz'
-output_dir = '/mnt/sdc/kholod/T1_NN/results/nt_maps/GWAS7'
-folder_and_prefix = 'task_5_GWAS7_'
+att_map_dir = '/path/to/nt_maps'
+orig_img_dir = '/path/to/T1_images/T1_mni'
+aff_path = '/path/to/fsl/data/standard/MNI152_T1_1mm_brain.nii.gz'
+output_dir = '/path/to/'
+folder_and_prefix = ' '
 
 test_df = pd.read_csv('/path/to/results/example_test_predictions.csv').set_index('ID')
 info_df = pd.read_csv('/path/to/data/example_phenotype_data.csv').set_index('f.eid')
