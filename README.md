@@ -52,6 +52,19 @@ Two files referenced by the code are **not included** in this repository and wou
 
 Training used T1-weighted 3D brain MRI and phenotype/genotype data from the **UK Biobank** (imaging field ID 20252, application 15181), restricted to subjects of White British ancestry. UK Biobank data are available via application: https://www.ukbiobank.ac.uk/enable-your-research/apply-for-access. Raw imaging data, genotype/phenotype label files, and trained model weights are **not** included in this repository due to UK Biobank data governance restrictions; file paths in the code are placeholders (`/path/to/...`) to be filled in by the user with their own data locations.
 
+## Test data
+
+**Synthetic data for testing only; not derived from UK Biobank. Results will not match the paper.**
+
+`make_test_data.py` generates random data (fixed seed) for the proteomics regression in `proteomic_scores_associations.py`. It produces 300 participants, 5 SNPs and 10 proteins, with all covariates the pipeline uses, in `test_data/`. The CSVs are also included in the repository. One true association is planted: `PROT_03` depends on the brain-genotype score of `SYN_SNP_2` (`NPX = 1.2·Prob_Class_1 + 0.4·Prob_Class_2 + noise`, class 0 as reference). All other SNP–protein pairs are null.
+
+```bash
+python make_test_data.py                      # writes test_data/ (optional: files are already included)
+python proteomic_scores_associations.py --data-dir test_data --output test_results.csv
+```
+
+The run takes well under a minute. Compare `test_results.csv` with `expected_results.csv`. The `SYN_SNP_2`–`PROT_03` row should be the only strong hit (p ≈ 9×10⁻⁶, ΔR² = `R2_full − R2_reduced` ≈ 0.08). The remaining 49 tests are null: 2 have nominal p < 0.05 and none pass FDR. Small numerical differences in the last decimal places may occur across platforms and library versions.
+
 ## Requirements
 
 - Python 3.10

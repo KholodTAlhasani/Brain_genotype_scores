@@ -16,6 +16,9 @@ baseline and imaging visits, Olink batch, the first 10 genetic principal
 components, sample age (days) and the blood-sampling-to-MRI interval (days).
 """
 
+import argparse
+import os
+
 import numpy as np
 import pandas as pd
 import statsmodels.api as sm
@@ -26,15 +29,22 @@ from sklearn.metrics import mean_absolute_error, mean_squared_error
 # Configuration
 # ============================================================
 
+# Input folder and output file (defaults can be overridden on the command line,
+# e.g. --data-dir test_data --output my_results.csv)
+_parser = argparse.ArgumentParser()
+_parser.add_argument("--data-dir", default="data")
+_parser.add_argument("--output", default="results/genotype_scores_proteomics_results.csv")
+_args = _parser.parse_args()
+
 # Input files (set these to your local copies of the data)
-SNP_FILE = "data/brain_genotype_scores_with_rsid.csv"
-PHENO_FILE = "data/demographics.csv"
-PCA_FILE = "data/genetic_pca.csv"
-PROT_LONG_FILE = "data/proteins_long.csv"
-IDP_FILE = "data/imaging_idps.csv"
+SNP_FILE = os.path.join(_args.data_dir, "brain_genotype_scores_with_rsid.csv")
+PHENO_FILE = os.path.join(_args.data_dir, "demographics.csv")
+PCA_FILE = os.path.join(_args.data_dir, "genetic_pca.csv")
+PROT_LONG_FILE = os.path.join(_args.data_dir, "proteins_long.csv")
+IDP_FILE = os.path.join(_args.data_dir, "imaging_idps.csv")
 
 # Output file
-OUTPUT_FILE = "results/genotype_scores_proteomics_results.csv"
+OUTPUT_FILE = _args.output
 
 # Number of genetic principal components used as covariates
 N_GENETIC_PCS = 10
@@ -227,4 +237,5 @@ panel_map = (
 )
 results_df = results_df.merge(panel_map, on="protein", how="left")
 
+os.makedirs(os.path.dirname(OUTPUT_FILE) or ".", exist_ok=True)
 results_df.to_csv(OUTPUT_FILE, index=False)
